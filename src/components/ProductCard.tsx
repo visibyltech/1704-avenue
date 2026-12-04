@@ -33,7 +33,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, darkSurface =
           : 'bg-white border border-[#E6DDF2] hover:border-[#3B0A6E]/40 hover:shadow-[0_8px_22px_-12px_rgba(59,10,110,0.2)] text-[#14111A]'
       }`}
     >
-      <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+      <div className="aspect-[5/4] w-full overflow-hidden bg-slate-100">
         <ProductVisual
           imageUrl={product.imageUrl}
           brand={product.brand}
@@ -44,11 +44,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, darkSurface =
         />
       </div>
 
-      <div className="px-3 py-3 sm:px-3.5 sm:py-3.5 flex flex-col gap-1.5">
-        <h3 className="text-[13px] sm:text-sm font-semibold leading-snug line-clamp-2 min-h-[2.5em] group-hover:text-[#5B2187]">
+      <div className="px-2.5 py-2.5 sm:px-3 sm:py-3 flex flex-col gap-1">
+        <h3 className="text-[12px] sm:text-[13px] font-semibold leading-snug line-clamp-2 min-h-[2.5em] group-hover:text-[#5B2187]">
           {product.name}
         </h3>
-        <div className={`text-[13px] sm:text-sm font-bold tabular-nums ${darkSurface ? 'text-[#D8B96F]' : isCrafted ? 'text-[#8C6D23]' : 'text-[#3B0A6E]'}`}>
+        <div className={`text-[12px] sm:text-[13px] font-bold tabular-nums ${darkSurface ? 'text-[#D8B96F]' : isCrafted ? 'text-[#8C6D23]' : 'text-[#3B0A6E]'}`}>
           {product.pricingConfigured && typeof product.basePriceNgn === 'number'
             ? formatNgn(product.basePriceNgn)
             : 'Request a quote'}
