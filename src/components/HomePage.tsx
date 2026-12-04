@@ -31,91 +31,59 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#FAF9FC]">
-      {/* Compact full-width hero with rotating brand imagery */}
-      <section className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[370px] lg:min-h-[410px] flex items-center bg-[#160A22]">
+      {/* Short, product-first hero with a rotating brand image backdrop */}
+      <section className="relative isolate overflow-hidden h-[255px] sm:h-[290px] lg:h-[330px] flex items-center bg-[#160A22]">
         <div className="absolute inset-0 -z-20">
           <motion.img
             key={activeHeroSlide}
             src={heroSlides[activeHeroSlide].image}
             alt={heroSlides[activeHeroSlide].label}
-            initial={{ opacity: 0, scale: 1.035 }}
+            initial={{ opacity: 0, scale: 1.025 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: 'easeOut' }}
+            transition={{ duration: 1, ease: 'easeOut' }}
             className="absolute inset-0 w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#160A22]/95 via-[#160A22]/75 to-[#160A22]/35" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#160A22]/45 via-transparent to-[#160A22]/20" />
+        <div className="absolute inset-0 -z-10 bg-[#160A22]/55" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#160A22]/75 via-[#160A22]/45 to-[#160A22]/25" />
 
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl"
-          >
-            <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-white/90 font-semibold mb-4">
-              <span>1704 Avenue</span>
-              <span aria-hidden="true" className="text-white/50">·</span>
-              <span className="text-[#E6C779]">1704 Crafted</span>
-              <span className="hidden sm:inline text-white/50">/</span>
-              <span className="normal-case tracking-normal font-medium text-white/75">{heroSlides[activeHeroSlide].label}</span>
-            </div>
-            <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[58px] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl">
-              Your Ideas. Beautifully Printed. Brilliantly Branded.
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-white">
+              Print. Brand. Create.
             </h1>
-            <p className="mt-4 text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-2xl">
-              Discover premium printing, corporate branding, packaging and bespoke creations from 1704 Avenue and 1704 Crafted — all in one place.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-7">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-5 sm:mt-7">
               <button
                 type="button"
                 onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'all' })}
-                className="inline-flex min-h-[58px] sm:min-h-[64px] items-center justify-center gap-3 px-7 sm:px-9 bg-white text-[#3B0A6E] text-base sm:text-lg font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="inline-flex min-w-0 min-h-[54px] sm:min-h-[62px] items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 bg-white text-[#3B0A6E] text-[13px] sm:text-base font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] transition-colors cursor-pointer"
               >
-                Shop 1704 Avenue <ArrowRight className="w-5 h-5" />
+                <span className="truncate">Shop 1704 Avenue</span>
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
-                className="inline-flex min-h-[58px] sm:min-h-[64px] items-center justify-center gap-3 px-7 sm:px-9 bg-[#C6A253] text-[#171019] text-base sm:text-lg font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="inline-flex min-w-0 min-h-[54px] sm:min-h-[62px] items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 bg-[#C6A253] text-[#171019] text-[13px] sm:text-base font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] transition-colors cursor-pointer"
               >
-                Explore 1704 Crafted <ArrowRight className="w-5 h-5" />
+                <span className="truncate">1704 Crafted</span>
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
             </div>
-            <div className="flex items-center gap-1.5 mt-6" aria-label="Hero slideshow controls">
+            <div className="flex items-center gap-1.5 mt-4" aria-label="Hero slideshow controls">
               {heroSlides.map((slide, index) => (
                 <button
                   key={slide.label}
                   type="button"
                   onClick={() => setActiveHeroSlide(index)}
                   aria-label={`Show ${slide.label}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${activeHeroSlide === index ? 'w-8 bg-white' : 'w-3 bg-white/45 hover:bg-white/75'}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${activeHeroSlide === index ? 'w-7 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
                 />
               ))}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-        {/* 5 Avenue Category Quick Links */}
-        <div className="border-t border-[#E6DDF2] bg-[#FAF9FC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {avenueCategories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: cat.id })}
-                className="text-left p-4 rounded-xl bg-white border border-[#E6DDF2] hover:border-[#3B0A6E] transition-colors group cursor-pointer"
-              >
-                <p className="text-xs font-semibold text-[#3B0A6E] group-hover:underline underline-offset-4">
-                  {cat.name}
-                </p>
-                <p className="text-xs text-slate-500 mt-1 line-clamp-2">{cat.description}</p>
-              </button>
-            ))}
           </div>
         </div>
+      </section>
 
       {/* 2. Featured 1704 Avenue Collection */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-10">
