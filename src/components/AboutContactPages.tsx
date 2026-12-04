@@ -154,40 +154,36 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <div className="bg-white border border-[#E6DDF2] rounded-2xl p-6 space-y-4 text-sm">
-            {companyProfile.contactEmail && (
-              <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
-                <div>
-                  <span className="text-xs text-slate-500 block">Email</span>
-                  <span className="font-medium text-[#14111A]">{companyProfile.contactEmail}</span>
-                </div>
-              </div>
-            )}
-            {companyProfile.contactPhone && (
-              <div className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
-                <div>
-                  <span className="text-xs text-slate-500 block">Phone</span>
-                  <span className="font-medium text-[#14111A]">{companyProfile.contactPhone}</span>
-                </div>
-              </div>
-            )}
-            {companyProfile.officeAddress && (
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
-                <div>
-                  <span className="text-xs text-slate-500 block">Studio &amp; Production Office</span>
-                  <span className="font-medium text-[#14111A]">{companyProfile.officeAddress}</span>
-                </div>
-              </div>
-            )}
             <div className="flex items-start gap-3">
-              <Clock className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
+              <Phone className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
               <div>
-                <span className="text-xs text-slate-500 block">Operating Hours</span>
-                <span className="font-medium text-[#14111A]">
-                  {companyProfile.businessHours || 'Monday – Friday · 8:30 AM – 5:30 PM WAT'}
-                </span>
+                <span className="text-xs text-slate-500 block">Call or WhatsApp</span>
+                <div className="font-medium text-[#14111A] space-y-1">
+                  <a className="block hover:text-[#3B0A6E]" href="tel:+2348091475555">+234 809 147 5555</a>
+                  <a className="block hover:text-[#3B0A6E]" href="tel:+2348065455555">+234 806 545 5555</a>
+                  <a className="block hover:text-[#3B0A6E]" href="tel:+2349111475555">+234 911 147 5555</a>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
+              <div>
+                <span className="text-xs text-slate-500 block">Office Address</span>
+                <span className="font-medium text-[#14111A]">17 Shipeolu Street, Onipanu, Lagos.</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Building2 className="w-4 h-4 text-[#3B0A6E] shrink-0 mt-1" />
+              <div>
+                <span className="text-xs text-slate-500 block">Website</span>
+                <a href="https://www.1704avenue.com" target="_blank" rel="noreferrer" className="font-medium text-[#3B0A6E] hover:underline">www.1704avenue.com</a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="text-[#3B0A6E] font-bold shrink-0 mt-0.5">◎</span>
+              <div>
+                <span className="text-xs text-slate-500 block">Instagram</span>
+                <a href="https://www.instagram.com/1704avenue/" target="_blank" rel="noreferrer" className="font-medium text-[#3B0A6E] hover:underline">@1704avenue</a>
               </div>
             </div>
           </div>
