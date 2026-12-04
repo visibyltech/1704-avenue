@@ -65,7 +65,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ mode }) => {
                 isCraftedTheme ? 'text-[#C6A253]' : 'text-[#3B0A6E]'
               }`}
             >
-              <span>{mode === 'crafted' ? '1704 Crafted · Luxury Subsidiary' : mode === 'printing-branding' ? '1704 Avenue · Main Division' : 'Unified Storefront'}</span>
+              <span>{mode === 'crafted' ? '1704 Crafted · Event Printing & Luxury Packaging' : mode === 'printing-branding' ? '1704 Avenue · Main Division' : 'Unified Storefront'}</span>
               <span aria-hidden="true">·</span>
               <span className={isCraftedTheme ? 'text-zinc-400' : 'text-slate-500'}>
                 {filteredProducts.length} products
@@ -157,7 +157,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ mode }) => {
                     : 'border-[#E6DDF2] bg-white text-[#14111A] hover:border-[#3B0A6E]'
                 }`}
               >
-                {mode === 'crafted' ? 'Switch to 1704 Avenue Printing →' : 'Visit 1704 Crafted Luxury →'}
+                {mode === 'crafted' ? 'Switch to 1704 Avenue Printing →' : 'Explore Event Printing & Luxury Packaging →'}
               </button>
             )}
           </div>
