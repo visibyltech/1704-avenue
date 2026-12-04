@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, CalendarClock, Layers, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CATEGORIES, HERO_IMAGES } from '../data/catalog';
@@ -7,6 +7,22 @@ import { ProductCard } from './ProductCard';
 
 export const HomePage: React.FC = () => {
   const { navigate, products } = useStore();
+  const heroSlides = [
+    { image: HERO_IMAGES.avenue, label: 'Corporate printing & branding' },
+    { image: HERO_IMAGES.packaging, label: 'Premium product packaging' },
+    { image: HERO_IMAGES.food, label: 'Food packaging solutions' },
+    { image: HERO_IMAGES.gifts, label: 'Corporate gifts & merchandise' },
+    { image: HERO_IMAGES.crafted, label: 'Luxury creations by 1704 Crafted' },
+    { image: HERO_IMAGES.asoebi, label: 'Bespoke packaging by 1704 Crafted' },
+  ];
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const avenueFeatured = products.filter((p) => p.brand === 'avenue' && p.featured && p.active).slice(0, 6);
   const craftedFeatured = products.filter((p) => p.brand === 'crafted' && p.featured && p.active).slice(0, 3);
@@ -15,73 +31,72 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#FAF9FC]">
-      {/* 1. Unified Storefront Hero */}
-      <section className="relative bg-white border-b border-[#E6DDF2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      {/* Compact full-width hero with rotating brand imagery */}
+      <section className="relative isolate overflow-hidden min-h-[340px] sm:min-h-[370px] lg:min-h-[410px] flex items-center bg-[#160A22]">
+        <div className="absolute inset-0 -z-20">
+          <motion.img
+            key={activeHeroSlide}
+            src={heroSlides[activeHeroSlide].image}
+            alt={heroSlides[activeHeroSlide].label}
+            initial={{ opacity: 0, scale: 1.035 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: 'easeOut' }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#160A22]/95 via-[#160A22]/75 to-[#160A22]/35" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#160A22]/45 via-transparent to-[#160A22]/20" />
+
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-center space-y-6"
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl"
           >
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-[#3B0A6E] font-semibold">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-white/90 font-semibold mb-4">
               <span>1704 Avenue</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#8C6D23]">1704 Crafted</span>
+              <span aria-hidden="true" className="text-white/50">·</span>
+              <span className="text-[#E6C779]">1704 Crafted</span>
+              <span className="hidden sm:inline text-white/50">/</span>
+              <span className="normal-case tracking-normal font-medium text-white/75">{heroSlides[activeHeroSlide].label}</span>
             </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.08] tracking-tight text-[#14111A]">
-              Precision corporate print &amp; luxury event craftsmanship, unified.
+            <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[58px] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl">
+              Your Ideas. Beautifully Printed. Brilliantly Branded.
             </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              From executive stationery, large-format signage, and retail or food packaging under{' '}
-              <strong className="font-semibold text-[#3B0A6E]">1704 Avenue</strong> to bespoke gold-foiled invitations, access suites, and asoebi packaging by{' '}
-              <strong className="font-semibold text-[#14111A]">1704 Crafted</strong>—configure, upload artwork, and check out in one place.
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-white/85 leading-relaxed max-w-2xl">
+              Discover premium printing, corporate branding, packaging and bespoke creations from 1704 Avenue and 1704 Crafted — all in one place.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-7">
               <button
                 type="button"
                 onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'all' })}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#3B0A6E] text-white text-sm font-semibold rounded-lg hover:bg-[#27054B] transition-colors cursor-pointer"
+                className="inline-flex min-h-[58px] sm:min-h-[64px] items-center justify-center gap-3 px-7 sm:px-9 bg-white text-[#3B0A6E] text-base sm:text-lg font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
-                Shop 1704 Avenue <ArrowRight className="w-4 h-4" />
+                Shop 1704 Avenue <ArrowRight className="w-5 h-5" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0F0E11] text-[#FAF8F3] text-sm font-semibold rounded-lg hover:bg-[#1E1C22] border border-[#C6A253]/50 transition-colors cursor-pointer"
+                className="inline-flex min-h-[58px] sm:min-h-[64px] items-center justify-center gap-3 px-7 sm:px-9 bg-[#C6A253] text-[#171019] text-base sm:text-lg font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
-                Explore 1704 Crafted <ArrowRight className="w-4 h-4 text-[#C6A253]" />
+                Explore 1704 Crafted <ArrowRight className="w-5 h-5" />
               </button>
             </div>
-          </motion.div>
-
-          <div className="lg:col-span-6">
-            <div className="h-full min-h-[320px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#E6DDF2] relative">
-              <img
-                src={HERO_IMAGES.avenue}
-                alt="1704 Avenue corporate printing and rigid packaging showcase"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#14111A]/85 via-[#14111A]/35 to-transparent text-white flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#E6DDF2]">Main Division</p>
-                  <p className="font-display text-xl font-medium">1704 Avenue Corporate &amp; Packaging</p>
-                </div>
+            <div className="flex items-center gap-1.5 mt-6" aria-label="Hero slideshow controls">
+              {heroSlides.map((slide, index) => (
                 <button
+                  key={slide.label}
                   type="button"
-                  onClick={() => navigate('corporate')}
-                  className="px-4 py-2 bg-white/95 text-[#14111A] text-xs font-semibold rounded-lg hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Request Bulk Quote
-                </button>
-              </div>
+                  onClick={() => setActiveHeroSlide(index)}
+                  aria-label={`Show ${slide.label}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${activeHeroSlide === index ? 'w-8 bg-white' : 'w-3 bg-white/45 hover:bg-white/75'}`}
+                />
+              ))}
             </div>
-          </div>
+          </motion.div>
         </div>
+      </section>
 
         {/* 5 Avenue Category Quick Links */}
         <div className="border-t border-[#E6DDF2] bg-[#FAF9FC]">
@@ -123,7 +138,7 @@ export const HomePage: React.FC = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
           {avenueFeatured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
