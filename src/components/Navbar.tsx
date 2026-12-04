@@ -7,7 +7,7 @@ const NAV_ITEMS: { id: NavSection; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'shop', label: 'Shop' },
   { id: 'printing-branding', label: 'Printing & Branding' },
-  { id: 'crafted', label: '1704 Crafted' },
+  { id: 'crafted', label: 'Event Printing & Luxury Packaging' },
   { id: 'corporate', label: 'Corporate Solutions' },
   { id: 'about', label: 'About Us' },
   { id: 'contact', label: 'Contact' },
