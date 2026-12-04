@@ -60,7 +60,7 @@ export const AIChatWidget: React.FC = () => {
     <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[70] no-print">
       {open && (
         <section
-          className="mb-3 flex h-[min( min(680px, calc(100dvh-110px)), 620px)] w-[min( calc(100vw-2rem), 390px)] flex-col overflow-hidden rounded-2xl border border-[#E6DDF2] bg-white shadow-2xl shadow-[#27054B]/25"
+          className="mb-3 flex h-[min(620px,calc(100dvh-110px))] w-[min( calc(100vw-2rem), 390px)] flex-col overflow-hidden rounded-2xl border border-[#E6DDF2] bg-white shadow-2xl shadow-[#27054B]/25"
           aria-label="1704 Avenue AI customer assistant"
         >
           <header className="flex items-center gap-3 bg-[#3B0A6E] px-4 py-4 text-white">
