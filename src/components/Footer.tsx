@@ -162,12 +162,15 @@ export const Footer: React.FC = () => {
               </button>
             </li>
           </ul>
-          {(companyProfile.contactEmail || companyProfile.contactPhone) && (
-            <div className="pt-2 text-xs text-zinc-400 space-y-1">
-              {companyProfile.contactEmail && <p>{companyProfile.contactEmail}</p>}
-              {companyProfile.contactPhone && <p>{companyProfile.contactPhone}</p>}
-            </div>
-          )}
+          <div className="pt-3 text-xs text-zinc-400 space-y-2">
+            <p className="font-semibold text-zinc-200">Contact 1704 Avenue</p>
+            <a href="tel:+2348091475555" className="block hover:text-white">+234 809 147 5555</a>
+            <a href="tel:+2348065455555" className="block hover:text-white">+234 806 545 5555</a>
+            <a href="tel:+2349111475555" className="block hover:text-white">+234 911 147 5555</a>
+            <p className="pt-1">{companyProfile.officeAddress || '17 Shipeolu Street, Onipanu, Lagos.'}</p>
+            <a href="https://www.1704avenue.com" target="_blank" rel="noreferrer" className="block hover:text-white">www.1704avenue.com</a>
+            <a href="https://www.instagram.com/1704avenue/" target="_blank" rel="noreferrer" className="block hover:text-white">@1704avenue</a>
+          </div>
         </div>
       </div>
 
