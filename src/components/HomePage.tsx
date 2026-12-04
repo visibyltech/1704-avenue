@@ -66,7 +66,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
                 className="inline-flex min-w-0 min-h-[54px] sm:min-h-[62px] items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 bg-[#C6A253] text-[#171019] text-[13px] sm:text-base font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] transition-colors cursor-pointer"
               >
-                <span className="truncate">1704 Crafted</span>
+                <span className="text-center leading-tight">Event Printing &amp; Luxury Packaging</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
             </div>
@@ -159,7 +159,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
                   className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C6A253] text-[#0F0E11] text-sm font-semibold rounded-lg hover:bg-[#D4B36A] transition-colors cursor-pointer"
                 >
-                  Enter 1704 Crafted <ArrowRight className="w-4 h-4" />
+                  Explore Event Printing &amp; Luxury Packaging <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
