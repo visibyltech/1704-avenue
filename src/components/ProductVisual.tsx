@@ -19,6 +19,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   className = '',
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
+  const [fallbackFailed, setFallbackFailed] = useState(false);
 
   if (imageUrl && !imgFailed) {
     return (
@@ -52,17 +53,17 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     ? 'https://i.etsystatic.com/17115720/r/il/f8310e/6367780639/il_1080xN.6367780639_fk44.jpg'
     : 'https://mir-s3-cdn-cf.behance.net/project_modules/max_3840/41f2e9168066779.643451be2df38.jpg');
 
-  return (
+  if (!fallbackFailed) return (
     <img
       src={fallbackImage}
       alt={`${name} product photography`}
       referrerPolicy="no-referrer"
-      onError={() => setImgFailed(true)}
+      onError={() => setFallbackFailed(true)}
       className={`w-full h-full object-cover ${className}`}
     />
   );
 
-  /*
+  return (
     <div
       className={`w-full h-full flex flex-col justify-between p-6 select-none ${
         isCrafted
@@ -114,5 +115,4 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       </div>
     </div>
   );
-  */
 };
