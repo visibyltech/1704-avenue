@@ -1,0 +1,6 @@
+{
+  "name": "1704 Avenue & 1704 Crafted",
+  "description": "Unified corporate printing, branding, packaging storefront and 1704 Crafted luxury event stationery & packaging platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

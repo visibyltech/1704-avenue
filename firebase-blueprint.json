@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product belonging to either 1704 Avenue or 1704 Crafted with configurable pricing and print specifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brand": { "type": "string", "enum": ["avenue", "crafted"] },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 140 },
+        "slug": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "basePriceNgn": { "type": "number" },
+        "pricingConfigured": { "type": "boolean" },
+        "minOrderQty": { "type": "number" },
+        "leadTimeDays": { "type": "number" },
+        "materials": { "type": "array" },
+        "sizes": { "type": "array" },
+        "finishes": { "type": "array" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brand", "categoryId", "categoryName", "name", "pricingConfigured", "minOrderQty", "active"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile storing name, phone, company, and saved delivery addresses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "addresses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Centralized administration and staff role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "production_manager", "sales_quotes", "catalog_editor"] },
+        "permissions": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Unified customer order containing items from 1704 Avenue and/or 1704 Crafted with production tracking and payment metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "brandsIncluded": { "type": "array" },
+        "items": { "type": "array" },
+        "subtotalNgn": { "type": "number" },
+        "hasUnpricedItems": { "type": "boolean" },
+        "paymentProvider": { "type": "string", "enum": ["paystack", "flutterwave", "quote_pending", "invoice"] },
+        "paymentReference": { "type": "string", "maxLength": 128 },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "awaiting_pricing", "failed"] },
+        "productionStage": {
+          "type": "string",
+          "enum": ["order_received", "artwork_review", "prepress_proofing", "printing_finishing", "quality_check", "dispatched", "delivered"]
+        },
+        "shippingAddress": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerEmail", "customerName", "brandsIncluded", "items", "subtotalNgn", "hasUnpricedItems", "paymentProvider", "paymentStatus", "productionStage", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Custom print quotation or corporate bulk inquiry submitted by customers or businesses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "quoteNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "brand": { "type": "string", "enum": ["avenue", "crafted", "both"] },
+        "organizationName": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "itemsSummary": { "type": "string", "maxLength": 1500 },
+        "quantityEstimate": { "type": "number" },
+        "needsDesignAssistance": { "type": "boolean" },
+        "artworkUrl": { "type": "string", "maxLength": 500 },
+        "artworkFilename": { "type": "string", "maxLength": 200 },
+        "quotedAmountNgn": { "type": "number" },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "reviewing", "priced", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteNumber", "userId", "brand", "organizationName", "contactName", "contactEmail", "itemsSummary", "needsDesignAssistance", "status", "createdAt", "updatedAt"]
+    },
+    "RecurringSupplyPlan": {
+      "title": "RecurringSupplyPlan",
+      "description": "Business recurring print supply arrangement with weekly, monthly, or quarterly cadence and renewal reminders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "brand": { "type": "string", "enum": ["avenue", "crafted", "both"] },
+        "frequency": { "type": "string", "enum": ["weekly", "monthly", "quarterly"] },
+        "itemsDescription": { "type": "string", "maxLength": 1000 },
+        "estimatedQuantity": { "type": "number" },
+        "nextRenewalDate": { "type": "string", "maxLength": 40 },
+        "reminderDaysBefore": { "type": "number" },
+        "status": { "type": "string", "enum": ["requested", "active", "paused", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyName", "contactEmail", "brand", "frequency", "itemsDescription", "nextRenewalDate", "status", "createdAt", "updatedAt"]
+    },
+    "CompanyProfile": {
+      "title": "CompanyProfile",
+      "description": "Editable authentic company profile settings managed via the centralized administration dashboard.",
+      "type": "object",
+      "properties": {
+        "mission": { "type": "string", "maxLength": 1500 },
+        "vision": { "type": "string", "maxLength": 1500 },
+        "coreValues": { "type": "array" },
+        "industriesServed": { "type": "array" },
+        "corporateClients": { "type": "array" },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 60 },
+        "officeAddress": { "type": "string", "maxLength": 300 },
+        "businessHours": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mission", "vision", "coreValues", "industriesServed", "corporateClients", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "General contact or consultation message submitted from the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "responded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Unified product catalog for 1704 Avenue and 1704 Crafted."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and saved delivery addresses (PII isolated to owner or admin)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Centralized staff and admin roles for 1704 Avenue and 1704 Crafted."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders across both brands with production stage and payment status."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Custom printing and corporate bulk quotation requests."
+    },
+    "/recurringPlans/{planId}": {
+      "schema": { "$ref": "#/entities/RecurringSupplyPlan" },
+      "description": "Recurring print supply arrangements (weekly, monthly, quarterly)."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/CompanyProfile" },
+      "description": "Public company profile details editable by administrators."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Public contact inquiries readable only by administrators."
+    }
+  }
+}

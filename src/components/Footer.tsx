@@ -1,0 +1,182 @@
+import React from 'react';
+import { useStore } from '../context/StoreContext';
+
+export const Footer: React.FC = () => {
+  const { navigate, companyProfile } = useStore();
+
+  return (
+    <footer className="bg-[#14111A] text-zinc-300 border-t border-white/10 no-print">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="space-y-4">
+          <div className="inline-block bg-white rounded-lg px-3 py-2">
+            <img
+              src="/assets/aistudio/1704-avenue-logo_e1a51a22.png"
+              alt="1704 Avenue"
+              className="h-8 w-auto object-contain"
+            />
+          </div>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            Unified corporate printing, large-format branding, and packaging by 1704 Avenue—paired with luxury event stationery and bespoke packaging by 1704 Crafted.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h4 className="text-xs uppercase tracking-[0.14em] text-zinc-400 font-semibold">1704 Avenue</h4>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'corporate-branding' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Corporate Branding
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'banners-large-format' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Banners &amp; Large Format
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'corporate-gifts' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Corporate Gifts
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'product-packaging' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Product Packaging
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'food-packaging' })}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Food Packaging
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h4 className="text-xs uppercase tracking-[0.14em] text-[#C6A253] font-semibold">1704 Crafted</h4>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'crafted-invitations' })}
+                className="hover:text-[#C6A253] transition-colors cursor-pointer"
+              >
+                Luxury Invitations
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'crafted-access-control' })}
+                className="hover:text-[#C6A253] transition-colors cursor-pointer"
+              >
+                Event Access Control
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'crafted-stationery' })}
+                className="hover:text-[#C6A253] transition-colors cursor-pointer"
+              >
+                Reception Stationery
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'crafted-packaging' })}
+                className="hover:text-[#C6A253] transition-colors cursor-pointer"
+              >
+                Asoebi &amp; Gift Packaging
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'crafted-souvenirs' })}
+                className="hover:text-[#C6A253] transition-colors cursor-pointer"
+              >
+                Bespoke Souvenirs
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h4 className="text-xs uppercase tracking-[0.14em] text-zinc-400 font-semibold">Platform &amp; Contact</h4>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('corporate')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Corporate Quotations &amp; Recurring Supply
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('account')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Order Tracking &amp; Customer Account
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('about')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                About 1704 Avenue
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => navigate('contact')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Contact Desk
+              </button>
+            </li>
+          </ul>
+          {(companyProfile.contactEmail || companyProfile.contactPhone) && (
+            <div className="pt-2 text-xs text-zinc-400 space-y-1">
+              {companyProfile.contactEmail && <p>{companyProfile.contactEmail}</p>}
+              {companyProfile.contactPhone && <p>{companyProfile.contactPhone}</p>}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <p>&copy; {new Date().getFullYear()} 1704 Avenue &amp; 1704 Crafted. All rights reserved.</p>
+          <p>Unified Storefront · Paystack &amp; Flutterwave Ready</p>
+        </div>
+      </div>
+    </footer>
+  );
+};
