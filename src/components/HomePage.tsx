@@ -24,62 +24,73 @@ export const HomePage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, []);
 
-  const avenueFeatured = products.filter((p) => p.brand === 'avenue' && p.featured && p.active).slice(0, 6);
-  const craftedFeatured = products.filter((p) => p.brand === 'crafted' && p.featured && p.active).slice(0, 3);
+  const avenueProducts = products.filter((p) => p.brand === 'avenue' && p.active);
+  const craftedProducts = products.filter((p) => p.brand === 'crafted' && p.active);
   const avenueCategories = CATEGORIES.filter((c) => c.brand === 'avenue');
   const craftedCategories = CATEGORIES.filter((c) => c.brand === 'crafted');
 
   return (
     <div className="bg-[#FAF9FC]">
-      {/* Short, product-first hero with a rotating brand image backdrop */}
-      <section className="relative isolate overflow-hidden h-[255px] sm:h-[290px] lg:h-[330px] flex items-center bg-[#160A22]">
-        <div className="absolute inset-0 -z-20">
+      {/* Elevated brand hero with rotating portfolio imagery */}
+      <section className="relative isolate overflow-hidden min-h-[320px] sm:min-h-[350px] lg:min-h-[390px] flex items-center bg-[#160A22]">
+        <div className="absolute inset-0 -z-30">
           <motion.img
             key={activeHeroSlide}
             src={heroSlides[activeHeroSlide].image}
             alt={heroSlides[activeHeroSlide].label}
-            initial={{ opacity: 0, scale: 1.025 }}
+            initial={{ opacity: 0, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            transition={{ duration: 1.1, ease: 'easeOut' }}
             className="absolute inset-0 w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-[#160A22]/55" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#160A22]/75 via-[#160A22]/45 to-[#160A22]/25" />
+        <div className="absolute inset-0 -z-20 bg-[#160A22]/55" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#160A22]/95 via-[#160A22]/75 to-[#160A22]/25" />
+        <div className="absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-t from-[#160A22]/55 to-transparent" />
+        <div className="absolute -right-16 -top-24 w-72 h-72 rounded-full border border-white/15 hidden lg:block" />
+        <div className="absolute -right-4 -top-12 w-52 h-52 rounded-full border border-[#C6A253]/35 hidden lg:block" />
 
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <div className="max-w-3xl">
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-white">
-              Print. Brand. Create.
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D8B96F]/45 bg-black/25 backdrop-blur-sm px-3 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#E8CB88]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D8B96F]" />
+              1704 Avenue · 1704 Crafted
+            </div>
+            <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-white">
+              Make your brand<br className="hidden sm:block" /> impossible to ignore.
             </h1>
-            <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 mt-5 sm:mt-7">
+            <p className="mt-3 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-white/85">
+              Premium printing, business branding, event stationery and bespoke packaging — thoughtfully made for the moments and businesses that matter.
+            </p>
+            <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-3 mt-6 sm:mt-7 max-w-xl">
               <button
                 type="button"
                 onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'all' })}
-                className="flex min-w-0 min-h-[66px] sm:min-h-[68px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-white text-[#3B0A6E] text-[12px] sm:text-base font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] transition-colors cursor-pointer"
+                className="flex min-w-0 min-h-[58px] sm:min-h-[62px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-white text-[#3B0A6E] text-[12px] sm:text-sm font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/25 hover:bg-[#F3EDF9] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <span className="min-w-0">Business Printing &amp; Branding</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
-                className="flex min-w-0 min-h-[66px] sm:min-h-[68px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-[#C6A253] text-[#171019] text-[12px] sm:text-base font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] transition-colors cursor-pointer"
+                className="flex min-w-0 min-h-[58px] sm:min-h-[62px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-[#C6A253] text-[#171019] text-[12px] sm:text-sm font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/25 hover:bg-[#D8B96F] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <span className="min-w-0">Event Printing &amp; Packaging</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
-            <div className="flex items-center gap-1.5 mt-4" aria-label="Hero slideshow controls">
+            <div className="flex items-center gap-1.5 mt-5" aria-label="Hero slideshow controls">
               {heroSlides.map((slide, index) => (
                 <button
                   key={slide.label}
                   type="button"
                   onClick={() => setActiveHeroSlide(index)}
                   aria-label={`Show ${slide.label}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${activeHeroSlide === index ? 'w-7 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${activeHeroSlide === index ? 'w-8 bg-[#D8B96F]' : 'w-2.5 bg-white/55 hover:bg-white/85'}`}
                 />
               ))}
+              <span className="ml-2 text-[10px] uppercase tracking-[0.14em] text-white/65">Explore our work</span>
             </div>
           </div>
         </div>
@@ -105,10 +116,35 @@ export const HomePage: React.FC = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
-          {avenueFeatured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="space-y-10">
+          {avenueCategories.map((cat) => {
+            const categoryProducts = avenueProducts.filter((product) => product.categoryId === cat.id);
+            if (categoryProducts.length === 0) return null;
+            return (
+              <div key={cat.id} className="space-y-4">
+                <div className="flex items-end justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#14111A]">{cat.name}</h3>
+                    <p className="text-xs text-slate-500 mt-1">{categoryProducts.length} products · Swipe to explore</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: cat.id })}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3B0A6E] hover:underline whitespace-nowrap"
+                  >
+                    View all <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
+                  {categoryProducts.map((product) => (
+                    <div key={product.id} className="w-[68vw] max-w-[260px] sm:w-[230px] lg:w-[250px] shrink-0 snap-start">
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -165,10 +201,35 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {craftedFeatured.map((product) => (
-              <ProductCard key={product.id} product={product} darkSurface />
-            ))}
+          <div className="space-y-10">
+            {craftedCategories.map((cat) => {
+              const categoryProducts = craftedProducts.filter((product) => product.categoryId === cat.id);
+              if (categoryProducts.length === 0) return null;
+              return (
+                <div key={cat.id} className="space-y-4">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#FAF8F3]">{cat.name}</h3>
+                      <p className="text-xs text-zinc-400 mt-1">{categoryProducts.length} products · Swipe to explore</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: cat.id })}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D8B96F] hover:underline whitespace-nowrap"
+                    >
+                      View all <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
+                    {categoryProducts.map((product) => (
+                      <div key={product.id} className="w-[68vw] max-w-[260px] sm:w-[230px] lg:w-[250px] shrink-0 snap-start">
+                        <ProductCard product={product} darkSurface />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
