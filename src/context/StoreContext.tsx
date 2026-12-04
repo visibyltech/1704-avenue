@@ -108,6 +108,42 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [shopBrandFilter, setShopBrandFilter] = useState<BrandId | 'all'>('all');
   const [shopCategoryFilter, setShopCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  
+  // Keep in-app navigation in browser history so Android/browser Back returns
+  // to the previous page inside 1704 Avenue instead of leaving the website.
+  useEffect(() => {
+    const currentRoute = {
+      appNavigation: true,
+      section: activeSection,
+      productId: selectedProductId,
+      brandFilter: shopBrandFilter,
+      categoryFilter: shopCategoryFilter,
+    };
+    window.history.replaceState(
+      { ...window.history.state, ...currentRoute },
+      '',
+      window.location.href
+    );
+
+    const handlePopState = (event: PopStateEvent) => {
+      const route = event.state;
+      if (!route?.appNavigation) {
+        setActiveSection('home');
+        setSelectedProductId(null);
+        setShopBrandFilter('all');
+        setShopCategoryFilter('all');
+        return;
+      }
+      setActiveSection(route.section || 'home');
+      setSelectedProductId(route.productId || null);
+      setShopBrandFilter(route.brandFilter || 'all');
+      setShopCategoryFilter(route.categoryFilter || 'all');
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
 
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState<boolean>(false);
@@ -403,6 +439,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       section: NavSection,
       options?: { brandFilter?: BrandId | 'all'; categoryFilter?: string; productId?: string }
     ) => {
+      const nextBrand = options?.brandFilter ?? shopBrandFilter;
+      const nextCategory = options?.categoryFilter ?? shopCategoryFilter;
+      const nextProductId = options?.productId !== undefined ? options.productId : selectedProductId;
+
+      window.history.pushState(
+        {
+          appNavigation: true,
+          section,
+          productId: nextProductId,
+          brandFilter: nextBrand,
+          categoryFilter: nextCategory,
+        },
+        '',
+        window.location.href
+      );
+
       setActiveSection(section);
       if (options?.brandFilter !== undefined) setShopBrandFilter(options.brandFilter);
       if (options?.categoryFilter !== undefined) setShopCategoryFilter(options.categoryFilter);
