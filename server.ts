@@ -33,6 +33,73 @@ function timingSafeCompare(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+// AI customer assistant for 1704 Avenue
+app.post('/api/chat', async (req, res) => {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    res.status(503).json({ error: 'The AI assistant is not configured yet. Please contact us on WhatsApp.' });
+    return;
+  }
+
+  const messages = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  if (messages.length < 1 || messages.length > 16) {
+    res.status(400).json({ error: 'Please send a valid conversation.' });
+    return;
+  }
+
+  const safeMessages = messages.map((item: any) => ({
+    role: item?.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: String(item?.content || '').slice(0, 2000) }],
+  })).filter((item: any) => item.parts[0].text.trim());
+
+  if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== 'user') {
+    res.status(400).json({ error: 'A customer message is required.' });
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{
+              text: `You are the friendly, professional customer service assistant for 1704 Avenue and 1704 Crafted, a Nigerian printing, branding, packaging and event stationery business. Help visitors understand services and prepare enquiries. Be concise, warm, clear and practical. Ask one question at a time. Never invent prices, discounts, stock, delivery timelines, guarantees, opening hours or policies. Most product prices are quote-based; explain that the team will provide a quotation after learning the specifications. When useful, collect the customer's name, phone/WhatsApp number, requested product/service, quantity, size/material/finish, event or delivery date, delivery location and any design/artwork needs. Do not demand every detail if irrelevant. Do not claim you have sent a message or booked an order. When you have enough information, tell the customer to tap the WhatsApp handoff button to send the enquiry to the team. Never request payment card details, passwords or one-time codes.
+
+SERVICES:
+1704 Avenue: corporate branding (ID cards, lanyards, envelopes, letterheads, notepads), banners and large-format displays, corporate gifts, product packaging (carrier bags, boxes, clothing tags, stickers, inserts), food packaging (delivery bags, snack boxes, pizza cartons, table mats, wraps).
+1704 Crafted: luxury invitations and wedding/gala suites, event access control (QR guest verification, PVC cards, tags, wristbands), reception stationery (menus, table numbers, place cards, programmes, party cups), asoebi and celebration packaging, souvenir bags, treats boxes and personalized keepsakes.
+
+CONTACT: +234 809 147 5555 (WhatsApp handoff), +234 806 545 5555, +234 911 147 5555. Office: 17 Shipeolu Street, Onipanu, Lagos. Website: www.1704avenue.com. Instagram: @1704avenue.
+
+If asked about exact pricing, ask for quantity and specifications and say the team will quote. For complaints, complex requests or uncertain answers, offer to connect them with the team via WhatsApp. `
+            }]
+          },
+          contents: safeMessages,
+          generationConfig: { temperature: 0.35, maxOutputTokens: 500 }
+        })
+      }
+    );
+    const data = await response.json() as any;
+    if (!response.ok) {
+      console.error('Gemini chat error:', data?.error?.message || response.status);
+      res.status(502).json({ error: 'I could not respond just now. Please try again or contact our team on WhatsApp.' });
+      return;
+    }
+    const reply = data?.candidates?.[0]?.content?.parts?.map((part: any) => part.text || '').join('').trim();
+    if (!reply) {
+      res.status(502).json({ error: 'I could not prepare a response. Please try again.' });
+      return;
+    }
+    res.json({ reply });
+  } catch (error) {
+    console.error('AI assistant request failed:', error);
+    res.status(502).json({ error: 'The assistant is temporarily unavailable. Please try again.' });
+  }
+});
+
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({
