@@ -34,8 +34,35 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   const isCrafted = brand === 'crafted';
 
-  // Architectural vector studio visual for items without dedicated photography
+  // Real product photography fallbacks for products without an uploaded image.
+  // These are illustrative product photos, not claimed as 1704 customer work.
+  const categoryPhoto: Record<string, string> = {
+    'Corporate Branding': 'https://www.printshop.co.ke/_next/image/?q=75&url=https%3A%2F%2Fapp.printshop.ke%2Fwp-content%2Fuploads%2F2021%2F09%2Fnametags-printing-in-kenya-name-tags-lanyards-branding-nairobi-nametags-for-events-kenya-printshopke.jpg&w=1200',
+    'Banners & Large Format': 'https://www.tutkit.com/storage/media/blog/03mar/2024/Roll-ups_wie_erstellst_du_die_beliebten_bebanner.jpg',
+    'Corporate Gifts': 'https://cdn.shopify.com/s/files/1/0742/4324/4310/files/corporate-welcome-kit_jpg.png?v=1771741938',
+    'Product Packaging': 'https://grembox.pl/data/include/cms/cms-sections/nadruk.jpg',
+    'Food Packaging': 'https://irp.cdn-website.com/b06df3bf/dms3rep/multi/custom-food-packaging-uae.png',
+    'Invitations': 'https://i.etsystatic.com/18410357/r/il/9a9b07/3883527077/il_500x500.3883527077_5iey.jpg',
+    'Access Control': 'https://hazken.com/assets/images/bg/lanyard-print.jpg',
+    'Stationery': 'https://images.zola.com/90a7fafc-65db-4cf9-af34-4f38f74b4371',
+    'Packaging': 'https://uprint.id/img/1024/uploads/2025/08/image-200-6.jpg',
+    'Souvenirs': 'https://ideaprint.pe/img/cms/ideaprint/home-b2b/tazas-tomatodos.jpg',
+  };
+  const fallbackImage = categoryPhoto[categoryName] || (isCrafted
+    ? 'https://i.etsystatic.com/17115720/r/il/f8310e/6367780639/il_1080xN.6367780639_fk44.jpg'
+    : 'https://mir-s3-cdn-cf.behance.net/project_modules/max_3840/41f2e9168066779.643451be2df38.jpg');
+
   return (
+    <img
+      src={fallbackImage}
+      alt={`${name} product photography`}
+      referrerPolicy="no-referrer"
+      onError={() => setImgFailed(true)}
+      className={`w-full h-full object-cover ${className}`}
+    />
+  );
+
+  /*
     <div
       className={`w-full h-full flex flex-col justify-between p-6 select-none ${
         isCrafted
@@ -87,4 +114,5 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       </div>
     </div>
   );
+  */
 };
