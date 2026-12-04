@@ -8,6 +8,7 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { AboutPage, ContactPage } from './components/AboutContactPages';
 import { AdminDashboard } from './components/AdminDashboard';
 import { CartDrawer } from './components/CartDrawer';
+import { AIChatWidget } from './components/AIChatWidget';
 import { CatalogPage } from './components/CatalogPage';
 import { CheckoutPage } from './components/CheckoutPage';
 import { CorporatePage } from './components/CorporatePage';
@@ -63,6 +64,7 @@ const UnifiedAppShell: React.FC = () => {
       </main>
       <Footer />
       <CartDrawer />
+      <AIChatWidget />
       <ToastRack />
     </div>
   );
