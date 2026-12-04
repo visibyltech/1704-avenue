@@ -137,7 +137,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
                   {categoryProducts.map((product) => (
-                    <div key={product.id} className="w-[68vw] max-w-[260px] sm:w-[230px] lg:w-[250px] shrink-0 snap-start">
+                    <div key={product.id} className="w-[60vw] max-w-[228px] sm:w-[210px] lg:w-[220px] shrink-0 snap-start">
                       <ProductCard product={product} />
                     </div>
                   ))}
@@ -222,7 +222,7 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
                     {categoryProducts.map((product) => (
-                      <div key={product.id} className="w-[68vw] max-w-[260px] sm:w-[230px] lg:w-[250px] shrink-0 snap-start">
+                      <div key={product.id} className="w-[60vw] max-w-[228px] sm:w-[210px] lg:w-[220px] shrink-0 snap-start">
                         <ProductCard product={product} darkSurface />
                       </div>
                     ))}
