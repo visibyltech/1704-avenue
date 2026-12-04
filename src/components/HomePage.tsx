@@ -52,21 +52,21 @@ export const HomePage: React.FC = () => {
             <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-white">
               Print. Brand. Create.
             </h1>
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-5 sm:mt-7">
+            <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 mt-5 sm:mt-7">
               <button
                 type="button"
                 onClick={() => navigate('printing-branding', { brandFilter: 'avenue', categoryFilter: 'all' })}
-                className="inline-flex min-w-0 min-h-[54px] sm:min-h-[62px] items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 bg-white text-[#3B0A6E] text-[13px] sm:text-base font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] transition-colors cursor-pointer"
+                className="flex min-w-0 min-h-[66px] sm:min-h-[68px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-white text-[#3B0A6E] text-[12px] sm:text-base font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/20 hover:bg-[#F3EDF9] transition-colors cursor-pointer"
               >
-                <span className="truncate">Shop 1704 Avenue</span>
+                <span className="min-w-0">Business Printing &amp; Branding</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('crafted', { brandFilter: 'crafted', categoryFilter: 'all' })}
-                className="inline-flex min-w-0 min-h-[54px] sm:min-h-[62px] items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 bg-[#C6A253] text-[#171019] text-[13px] sm:text-base font-bold rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] transition-colors cursor-pointer"
+                className="flex min-w-0 min-h-[66px] sm:min-h-[68px] items-center justify-center gap-1.5 px-2.5 sm:px-5 bg-[#C6A253] text-[#171019] text-[12px] sm:text-base font-bold leading-tight text-center rounded-xl shadow-xl shadow-black/20 hover:bg-[#D8B96F] transition-colors cursor-pointer"
               >
-                <span className="text-center leading-tight">Event Printing &amp; Luxury Packaging</span>
+                <span className="min-w-0">Event Printing &amp; Packaging</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               </button>
             </div>
