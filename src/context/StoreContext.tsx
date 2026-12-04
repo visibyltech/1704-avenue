@@ -461,7 +461,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (options?.productId !== undefined) setSelectedProductId(options.productId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    []
+    [shopBrandFilter, shopCategoryFilter, selectedProductId]
   );
 
   const addToCart = useCallback(
