@@ -180,6 +180,8 @@ export const Footer: React.FC = () => {
           <p>Unified Storefront · Paystack &amp; Flutterwave Ready</p>
         </div>
       </div>
-    </footer>
+    
+      <div className="mt-6 border-t border-white/10 pt-4 text-center text-[11px] text-slate-500">Proudly developed by <a href="https://visibyltechnologies.biz" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-400 transition-colors hover:text-white">Visibyl Technologies</a></div>
+</footer>
   );
 };
